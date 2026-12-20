@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070b18">
+<title>NOVA AI | Research Interface</title>
+<style>
+:root{--bg:#070b18;--panel:rgba(13,24,48,.78);--line:rgba(104,190,255,.22);--cyan:#67e8f9;--blue:#609cff;--violet:#b48cff;--muted:#91a7c7;--white:#eff7ff;--glow:0 0 28px rgba(56,189,248,.13)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#1b3a69 0,#0b1730 32%,var(--bg) 72%);color:var(--white);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.17;background-image:linear-gradient(rgba(100,180,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(100,180,255,.12) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
+.app{max-width:1180px;margin:auto;padding:22px 18px 50px;position:relative}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border:1px solid #67e8f977;border-radius:15px;display:grid;place-items:center;color:var(--cyan);font-size:25px;background:linear-gradient(145deg,#163b61,#11152e);box-shadow:0 0 25px #38bdf833}.brand h1{font-size:20px;letter-spacing:3px;margin:0}.brand small{display:block;color:var(--muted);letter-spacing:1.5px;font-size:10px}.status{font-size:11px;color:#8df4c7;border:1px solid #55d9ad55;background:#0b2c2a88;border-radius:30px;padding:7px 11px;letter-spacing:1px}.hero{border:1px solid var(--line);border-radius:24px;padding:26px;background:linear-gradient(120deg,#142b4cbb,#10142dbb 65%,#241a46aa);box-shadow:var(--glow);position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:230px;height:230px;border:1px solid #69dfff44;border-radius:50%;right:-70px;top:-110px;box-shadow:0 0 0 25px #69dfff0a,0 0 0 55px #69dfff08}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:2px;text-transform:uppercase}.hero h2{font-size:clamp(26px,5vw,42px);line-height:1.12;margin:9px 0}.hero p{color:#b0c4e2;max-width:650px;margin:0}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.chip{font-size:11px;border:1px solid #7ccfff44;border-radius:20px;padding:6px 10px;color:#c4e9ff;background:#0a1b35aa}
+.layout{display:grid;grid-template-columns:220px 1fr;gap:16px;margin-top:17px}.nav,.workspace,.sidecard{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--glow)}.nav{padding:12px;height:max-content}.nav button{display:flex;width:100%;align-items:center;gap:10px;text-align:left;border:0;background:transparent;color:#a8bad5;padding:12px;border-radius:11px;cursor:pointer;font:inherit;margin:2px 0}.nav button.active,.nav button:hover{background:#1b3960;color:white;box-shadow:inset 0 0 0 1px #64caff33}.nav .ico{width:24px;color:var(--cyan);font-size:17px;text-align:center}.navfoot{border-top:1px solid var(--line);margin-top:12px;padding:13px 8px 3px;color:#7188a9;font-size:11px}.workspace{padding:22px;min-height:490px}.sectionhead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:18px}.sectionhead h3{font-size:22px;margin:0}.sectionhead p{margin:4px 0 0;color:var(--muted);font-size:13px}.tag{font-size:10px;color:var(--cyan);border:1px solid #67e8f955;padding:5px 8px;border-radius:20px;white-space:nowrap}.field{width:100%;background:#08142a;border:1px solid #4774a355;border-radius:12px;color:white;padding:12px 13px;font:inherit;outline:none}.field:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #67e8f91c}textarea.field{min-height:100px;resize:vertical}.btn{border:1px solid #68dfff66;color:#eafaff;background:linear-gradient(110deg,#12608a,#3d3a83);border-radius:11px;padding:10px 15px;font:600 13px inherit;cursor:pointer;box-shadow:0 0 18px #38bdf822}.btn:hover{filter:brightness(1.2)}.btn.secondary{background:#10213b;border-color:#547ba455;color:#bcdcff}.row{display:flex;gap:9px;align-items:center}.row>*{min-width:0}.chatlog{height:300px;overflow:auto;border:1px solid #456b9944;border-radius:13px;padding:13px;background:#071126;margin-bottom:12px}.bubble{max-width:88%;padding:10px 13px;border-radius:13px;margin:8px 0;white-space:pre-wrap}.bubble.user{margin-left:auto;background:#183e67;border:1px solid #69caff44}.bubble.ai{background:#111f38;border:1px solid #9d8cff33}.bubble strong{color:var(--cyan);font-size:11px;display:block;margin-bottom:3px;letter-spacing:1px}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.mini{border:1px solid #5b8bb544;background:linear-gradient(145deg,#122743aa,#10152eaa);padding:15px;border-radius:14px}.mini h4{margin:0 0 5px}.mini p{color:var(--muted);font-size:12px;margin:0}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.result{margin-top:13px;padding:14px;border:1px solid #68dfff55;background:#0c2038;border-radius:12px;color:#d8f5ff;white-space:pre-wrap}.muted{color:var(--muted);font-size:12px}.hidden{display:none}.footer{text-align:center;color:#647c9e;font-size:11px;margin-top:18px}.notice{border-left:3px solid #e8b96c;background:#30271988;color:#f5d9a4;padding:10px 12px;border-radius:7px;font-size:12px;margin-top:13px}
+@media(max-width:700px){.layout{grid-template-columns:1fr}.nav{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}.nav button{justify-content:center;flex-direction:column;gap:3px;font-size:11px;padding:8px 3px}.navfoot{display:none}.workspace{padding:16px}.cards,.formgrid{grid-template-columns:1fr}.hero{padding:20px}.top{margin-bottom:15px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div class="brand"><div class="logo">✧</div><div><h1>NOVA AI</h1><small>INTELLIGENCE • RESEARCH • INVENTION</small></div></div><div class="status">● LOCAL SYSTEM READY</div></header>
+<section class="hero"><div class="eyebrow">Research interface / build 0.1</div><h2>Explore the unknown.<br><span style="color:var(--cyan)">Build what comes next.</span></h2><p>A starter workspace for questions, scientific calculations, invention planning and code experiments. Your ideas stay in this browser.</p><div class="chips"><span class="chip">GENERAL INTELLIGENCE</span><span class="chip">SCIENCE & ENGINEERING</span><span class="chip">INVENTION STUDIO</span></div></section>
+<div class="layout">
+<nav class="nav">
+<button class="active" data-tab="home"><span class="ico">⌂</span>Overview</button>
+<button data-tab="chat"><span class="ico">◉</span>NOVA Chat</button>
+<button data-tab="science"><span class="ico">⚛</span>Science Desk</button>
+<button data-tab="invent"><span class="ico">✧</span>Invent Studio</button>
+<button data-tab="lab"><span class="ico">⌁</span>Calculation Lab</button>
+<button data-tab="code"><span class="ico">⌘</span>Code Desk</button>
+<div class="navfoot">VERSION 0.1.0<br>Prototype mode • No account needed</div>
+</nav>
+<main class="workspace">
+<section id="home" class="view">
+<div class="sectionhead"><div><h3>Welcome to NOVA</h3><p>Choose a workspace and start experimenting.</p></div><span class="tag">SYSTEM ONLINE</span></div>
+<div class="cards">
+<div class="mini"><h4>◉ NOVA Chat</h4><p>Ask a question and explore an offline starter assistant.</p><button class="btn secondary" style="margin-top:12px" onclick="show('chat')">Open chat</button></div>
+<div class="mini"><h4>⚛ Science Desk</h4><p>Explore core ideas and turn questions into testable hypotheses.</p><button class="btn secondary" style="margin-top:12px" onclick="show('science')">Explore science</button></div>
+<div class="mini"><h4>✧ Invent Studio</h4><p>Turn a problem into an invention brief and prototype plan.</p><button class="btn secondary" style="margin-top:12px" onclick="show('invent')">Design invention</button></div>
+<div class="mini"><h4>⌁ Calculation Lab</h4><p>Run basic force, motion and energy calculations.</p><button class="btn secondary" style="margin-top:12px" onclick="show('lab')">Open lab</button></div>
+</div>
+<div class="notice">Prototype honesty: this first build works locally, but it is not connected to a large language model yet. Chat uses built-in starter responses. No paid API or account is required for these tools.</div>
+</section>
+<section id="chat" class="view hidden">
+<div class="sectionhead"><div><h3>NOVA Chat</h3><p>Ask a question. Starter mode responds using built-in knowledge prompts.</p></div><span class="tag">LOCAL MODE</span></div>
+<div id="chatlog" class="chatlog"><div class="bubble ai"><strong>NOVA</strong>Hello, researcher. I'm NOVA AI build 0.1. I can help structure ideas, explain basic science and plan experiments. What are we exploring?</div></div>
+<div class="row"><input id="chatinput" class="field" placeholder="Ask NOVA something..." onkeydown="if(event.key==='Enter')sendChat()"><button class="btn" onclick="sendChat()">Send</button></div>
+<p class="muted">Tip: try “How does gravity work?”, “Help me invent a device”, or “Explain kinetic energy”.</p>
+</section>
+<section id="science" class="view hidden">
+<div class="sectionhead"><div><h3>Science Desk</h3><p>Build a research question and make it testable.</p></div><span class="tag">RESEARCH</span></div>
+<label class="muted">What are you curious about?</label><textarea id="scienceq" class="field" placeholder="Example: Can changing the shape of a rotor improve its efficiency?"></textarea>
+<button class="btn" style="margin-top:10px" onclick="sciencePlan()">Create research plan</button><div id="scienceout"></div>
+</section>
+<section id="invent" class="view hidden">
+<div class="sectionhead"><div><h3>Invention Studio</h3><p>Turn a real-world problem into a design brief.</p></div><span class="tag">DESIGN</span></div>
+<label class="muted">What problem should your invention solve?</label><textarea id="problem" class="field" placeholder="Example: People forget to turn off lights in empty rooms."></textarea>
+<div class="formgrid" style="margin-top:12px"><div><label class="muted">Who needs it?</label><input id="usergroup" class="field" placeholder="Students, families, etc."></div><div><label class="muted">Starting budget</label><input class="field" value="$0" disabled></div></div>
+<button class="btn" style="margin-top:12px" onclick="inventPlan()">Generate invention brief</button><div id="inventout"></div>
+</section>
+<section id="lab" class="view hidden">
+<div class="sectionhead"><div><h3>Calculation Lab</h3><p>Simple physics calculators. Enter values in SI units.</p></div><span class="tag">TOOLS</span></div>
+<div class="formgrid">
+<div><label class="muted">Mass (kg)</label><input id="mass" class="field" type="number" min="0" step="any" value="2"></div>
+<div><label class="muted">Acceleration (m/s²)</label><input id="accel" class="field" type="number" step="any" value="3"></div>
+<div><label class="muted">Velocity (m/s)</label><input id="velocity" class="field" type="number" step="any" value="5"></div>
+<div><label class="muted">Height (m)</label><input id="height" class="field" type="number" step="any" value="4"></div>
+</div>
+<button class="btn" style="margin-top:12px" onclick="calculate()">Calculate forces & energy</button><div id="labout" class="result">Results will appear here.</div>
+<p class="muted">Uses F = ma, kinetic energy = ½mv², and gravitational potential energy = mgh (g = 9.81 m/s²).</p>
+</section>
+<section id="code" class="view hidden">
+<div class="sectionhead"><div><h3>Code Desk</h3><p>Keep snippets and describe what you want to build.</p></div><span class="tag">DEVELOPMENT</span></div>
+<textarea id="codeidea" class="field" placeholder="Describe a small program you want to make..."></textarea>
+<button class="btn" style="margin-top:10px" onclick="codePlan()">Create coding checklist</button><div id="codeout"></div>
+</section>
+</main>
+</div>
+<div class="footer">NOVA AI • Experimental build 0.1 • Made for learning and prototyping</div>
+</div>
+<script>
+function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.tab)));
+function addBubble(who,msg){const log=document.getElementById('chatlog');const div=document.createElement('div');div.className='bubble '+who;const strong=document.createElement('strong');strong.textContent=who==='user'?'YOU':'NOVA';div.appendChild(strong);div.appendChild(document.createTextNode(msg));log.appendChild(div);log.scrollTop=log.scrollHeight;}
+function sendChat(){const input=document.getElementById('chatinput');const q=input.value.trim();if(!q)return;addBubble('user',q);input.value='';const s=q.toLowerCase();let a='I can help you break that down. Tell me the goal, what you already know, and what constraints we need to respect. I am in local starter mode, so my replies are based on a small set of built-in prompts rather than a connected AI model.';
+if(s.includes('gravity'))a='Gravity is the attractive interaction associated with mass and energy. In Newtonian physics, the force between two masses is F = Gm₁m₂/r². In general relativity, gravity is described as the curvature of spacetime. A useful experiment is to measure how objects fall over a known distance while controlling for air resistance.';
+else if(s.includes('invent')||s.includes('device'))a='Let’s start with a problem, not a gadget. 1) Who experiences the problem? 2) How do they solve it now? 3) What measurable improvement would count as success? 4) Can we test a cardboard, paper or software mock-up before buying parts?';
+else if(s.includes('kinetic'))a='Kinetic energy is the energy of motion: KE = ½mv². It depends on mass and the square of speed. If speed doubles, kinetic energy becomes four times as large, assuming mass stays the same.';
+else if(s.includes('energy'))a='Energy is a conserved quantity that can transfer or change form. Common forms include kinetic, potential, thermal, chemical and electrical energy. For a useful project, identify the input energy, output energy and losses.';
+else if(s.includes('p vs np')||s.includes('complexity'))a='P contains decision problems solvable in polynomial time. NP contains decision problems whose proposed solutions can be verified in polynomial time. Whether P = NP remains an open problem. A fast verifier does not automatically give us a fast solver.';
+else if(s.includes('hello')||s.includes('hey'))a='Hello! NOVA is online in starter mode. Want to explore science, design an invention, or run a calculation?';
+addBubble('ai',a);}
+function sciencePlan(){const q=document.getElementById('scienceq').value.trim();if(!q){alert('Enter a research question first.');return;}document.getElementById('scienceout').innerHTML='<div class="result"><b>Research outline</b><br><br><b>Question</b><br>'+esc(q)+'<br><br><b>Hypothesis</b><br>Write a prediction that could be shown wrong by evidence.<br><br><b>Variables</b><br>Independent: the factor you change. Dependent: the result you measure. Controls: everything kept consistent.<br><br><b>Method</b><br>1. Research established explanations.<br>2. Define a measurable outcome and units.<br>3. Run repeated trials with safe, simple materials.<br>4. Record raw data and uncertainty.<br>5. Compare results with the hypothesis.<br><br><b>Success criterion</b><br>Choose a numerical threshold before testing.</div>';}
+function inventPlan(){const p=document.getElementById('problem').value.trim();const u=document.getElementById('usergroup').value.trim()||'People affected by the problem';if(!p){alert('Describe the problem first.');return;}document.getElementById('inventout').innerHTML='<div class="result"><b>NOVA invention brief</b><br><br><b>Problem</b><br>'+esc(p)+'<br><br><b>Intended users</b><br>'+esc(u)+'<br><br><b>Design objective</b><br>Create a solution that is safer, simpler, cheaper or more reliable than the current approach.<br><br><b>Prototype 0</b><br>Sketch three possible solutions. Choose the simplest one and build a paper or digital mock-up.<br><br><b>Test</b><br>Define one measurable test, compare against the current method, and record results.<br><br><b>Next milestone</b><br>Get feedback from 3 potential users before spending money.</div>';}
+function calculate(){const m=Number(document.getElementById('mass').value),a=Number(document.getElementById('accel').value),v=Number(document.getElementById('velocity').value),h=Number(document.getElementById('height').value);if([m,a,v,h].some(x=>!Number.isFinite(x))||m<0){alert('Please enter valid numbers. Mass cannot be negative.');return;}document.getElementById('labout').textContent='Force: '+(m*a).toFixed(3)+' N\nKinetic energy: '+(.5*m*v*v).toFixed(3)+' J\nGravitational potential energy: '+(m*9.81*h).toFixed(3)+' J';}
+function codePlan(){const q=document.getElementById('codeidea').value.trim();if(!q){alert('Describe what you want to code first.');return;}document.getElementById('codeout').innerHTML='<div class="result"><b>Build checklist</b><br><br>Project: '+esc(q)+'<br><br>1. Define the user and the main task.<br>2. List the smallest useful features.<br>3. Sketch the screens and user flow.<br>4. Build one feature at a time.<br>5. Test on your Android tablet.<br>6. Fix errors and write a short README.<br>7. Ask users for feedback before adding complexity.</div>';}
+function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+</script>
+</body>
+</html>
